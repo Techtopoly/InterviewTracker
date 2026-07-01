@@ -72,12 +72,16 @@ def test_create_and_patch_round_trip_contact_fields(client):
     app = _make_app(
         client,
         hiring_manager_name="Pat Lee",
+        hiring_manager_linkedin="https://linkedin.com/in/pat-lee",
         recruiter_name="Jordan Kim",
+        recruiter_linkedin="https://linkedin.com/in/jordan-kim",
         last_contact_date="2026-06-15",
         last_contact_name="Jordan Kim",
     )
     assert app["hiring_manager_name"] == "Pat Lee"
+    assert app["hiring_manager_linkedin"] == "https://linkedin.com/in/pat-lee"
     assert app["recruiter_name"] == "Jordan Kim"
+    assert app["recruiter_linkedin"] == "https://linkedin.com/in/jordan-kim"
     assert app["last_contact_date"] == "2026-06-15"
     assert app["last_contact_name"] == "Jordan Kim"
 
@@ -91,6 +95,7 @@ def test_create_and_patch_round_trip_contact_fields(client):
     assert updated["last_contact_date"] == "2026-06-20"
     # untouched fields keep their prior values
     assert updated["recruiter_name"] == "Jordan Kim"
+    assert updated["hiring_manager_linkedin"] == "https://linkedin.com/in/pat-lee"
 
 
 def test_list_applications_includes_upcoming_interview(client):

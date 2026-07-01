@@ -1,10 +1,35 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { STATUSES, type Application } from '../types'
 import StatusBadge from '../components/StatusBadge'
 import PhaseProgress from '../components/PhaseProgress'
 import { formatPacific } from '../lib/datetime'
+import { googleDocUrl } from '../lib/links'
+
+function LinkBadge({ href }: { href: string | null }) {
+  if (!href) return <span className="text-gray-400">—</span>
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-blue-600 hover:underline text-xs bg-blue-50 px-2 py-0.5 rounded"
+    >
+      Link
+    </a>
+  )
+}
+
+function NameOrLinkedIn({ name, linkedin }: { name: string | null; linkedin: string | null }): ReactNode {
+  if (!name) return '—'
+  if (!linkedin) return name
+  return (
+    <a href={linkedin} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+      {name}
+    </a>
+  )
+}
 
 export default function Dashboard() {
   const [apps, setApps] = useState<Application[]>([])
@@ -81,6 +106,9 @@ export default function Dashboard() {
               <tr>
                 <th className="px-4 py-2">Company</th>
                 <th className="px-4 py-2">Position</th>
+                <th className="px-4 py-2">Resume</th>
+                <th className="px-4 py-2">Cover Letter</th>
+                <th className="px-4 py-2">Job Post</th>
                 <th className="px-4 py-2">Phase</th>
                 <th className="px-4 py-2">Status</th>
                 <th className="px-4 py-2">ATS</th>
@@ -104,6 +132,15 @@ export default function Dashboard() {
                   </td>
                   <td className="px-4 py-2">{a.position_title}</td>
                   <td className="px-4 py-2">
+                    <LinkBadge href={a.resume_doc_id ? googleDocUrl(a.resume_doc_id) : null} />
+                  </td>
+                  <td className="px-4 py-2">
+                    <LinkBadge href={a.cover_letter_doc_id ? googleDocUrl(a.cover_letter_doc_id) : null} />
+                  </td>
+                  <td className="px-4 py-2">
+                    <LinkBadge href={a.position_link} />
+                  </td>
+                  <td className="px-4 py-2">
                     <PhaseProgress current={a.current_phase} total={a.total_phases} />
                   </td>
                   <td className="px-4 py-2">
@@ -118,8 +155,12 @@ export default function Dashboard() {
                       ? `${a.last_contact_date}${a.last_contact_name ? ` — ${a.last_contact_name}` : ''}`
                       : '—'}
                   </td>
-                  <td className="px-4 py-2">{a.hiring_manager_name ?? '—'}</td>
-                  <td className="px-4 py-2">{a.recruiter_name ?? '—'}</td>
+                  <td className="px-4 py-2">
+                    <NameOrLinkedIn name={a.hiring_manager_name} linkedin={a.hiring_manager_linkedin} />
+                  </td>
+                  <td className="px-4 py-2">
+                    <NameOrLinkedIn name={a.recruiter_name} linkedin={a.recruiter_linkedin} />
+                  </td>
                   <td className="px-4 py-2 text-gray-500">
                     {a.updated_at?.slice(0, 10)}
                   </td>

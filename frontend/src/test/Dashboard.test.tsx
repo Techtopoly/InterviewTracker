@@ -144,6 +144,55 @@ describe('Dashboard', () => {
     expect(screen.getAllByText('—').length).toBeGreaterThanOrEqual(4)
   })
 
+  it('links resume/cover letter/job post badges and hiring manager/recruiter names to LinkedIn when available', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => [
+          {
+            id: 1,
+            company: 'Acme',
+            position_title: 'Engineer',
+            position_link: 'https://acme.example/jobs/42',
+            status: 'applied',
+            current_phase: 0,
+            total_phases: null,
+            ats_score: null,
+            updated_at: '2026-01-01',
+            resume_doc_id: 'doc-resume-1',
+            cover_letter_doc_id: null,
+            hiring_manager_name: 'Sam Taylor',
+            hiring_manager_linkedin: 'https://linkedin.com/in/sam-taylor',
+            recruiter_name: 'Jordan Kim',
+            recruiter_linkedin: null,
+          },
+        ],
+      }),
+    )
+
+    render(
+      <MemoryRouter>
+        <Dashboard />
+      </MemoryRouter>,
+    )
+    await screen.findByText('Acme')
+
+    // Resume + job post badges are links ("Link"); cover letter is unconnected (dash).
+    const badgeLinks = screen.getAllByRole('link', { name: 'Link' })
+    const hrefs = badgeLinks.map((el) => el.getAttribute('href'))
+    expect(hrefs).toContain('https://docs.google.com/document/d/doc-resume-1/edit')
+    expect(hrefs).toContain('https://acme.example/jobs/42')
+    expect(badgeLinks).toHaveLength(2)
+
+    // Hiring manager name is a LinkedIn link; recruiter has no LinkedIn so is plain text.
+    const hmLink = screen.getByRole('link', { name: 'Sam Taylor' })
+    expect(hmLink).toHaveAttribute('href', 'https://linkedin.com/in/sam-taylor')
+    expect(screen.getByText('Jordan Kim')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Jordan Kim' })).not.toBeInTheDocument()
+  })
+
   it('shows an empty state when there are no applications', async () => {
     vi.stubGlobal(
       'fetch',

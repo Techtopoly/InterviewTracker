@@ -16,7 +16,9 @@ export interface Application {
   final_result: string | null
   job_description: string | null
   hiring_manager_name: string | null
+  hiring_manager_linkedin: string | null
   recruiter_name: string | null
+  recruiter_linkedin: string | null
   last_contact_date: string | null
   last_contact_name: string | null
   resume_doc_id: string | null

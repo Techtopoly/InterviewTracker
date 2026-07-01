@@ -42,7 +42,9 @@ CREATE TABLE applications (
     final_result    TEXT,           -- offer | rejected | withdrawn | ghosted
     job_description TEXT,           -- raw JD text, stored for re-use in AI calls
     hiring_manager_name TEXT,
+    hiring_manager_linkedin TEXT,   -- optional; if set, name links to this profile
     recruiter_name  TEXT,
+    recruiter_linkedin TEXT,        -- optional; if set, name links to this profile
     last_contact_date TEXT,         -- 'YYYY-MM-DD'; manual, auto-bumped on scheduling confirm
     last_contact_name TEXT,
     resume_doc_id   TEXT,           -- connected Google Doc id, if synced

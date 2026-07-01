@@ -10,6 +10,7 @@ import {
   type TailorResult,
 } from '../types'
 import StatusBadge from '../components/StatusBadge'
+import { googleDocUrl } from '../lib/links'
 
 const OUTCOMES = ['pending', 'passed', 'failed', 'unknown']
 
@@ -70,7 +71,9 @@ export default function ApplicationDetail() {
           total_phases: a.total_phases == null ? '' : String(a.total_phases),
           job_description: a.job_description ?? '',
           hiring_manager_name: a.hiring_manager_name ?? '',
+          hiring_manager_linkedin: a.hiring_manager_linkedin ?? '',
           recruiter_name: a.recruiter_name ?? '',
+          recruiter_linkedin: a.recruiter_linkedin ?? '',
           last_contact_date: a.last_contact_date ?? '',
           last_contact_name: a.last_contact_name ?? '',
         })
@@ -100,7 +103,9 @@ export default function ApplicationDetail() {
         total_phases: form.total_phases === '' ? null : Number(form.total_phases),
         job_description: form.job_description || null,
         hiring_manager_name: form.hiring_manager_name || null,
+        hiring_manager_linkedin: form.hiring_manager_linkedin || null,
         recruiter_name: form.recruiter_name || null,
+        recruiter_linkedin: form.recruiter_linkedin || null,
         last_contact_date: form.last_contact_date || null,
         last_contact_name: form.last_contact_name || null,
       })
@@ -192,11 +197,27 @@ export default function ApplicationDetail() {
               onChange={(e) => set('hiring_manager_name', e.target.value)}
             />
           </Field>
+          <Field label="Hiring manager LinkedIn (optional)">
+            <input
+              className="input"
+              placeholder="https://linkedin.com/in/…"
+              value={form.hiring_manager_linkedin}
+              onChange={(e) => set('hiring_manager_linkedin', e.target.value)}
+            />
+          </Field>
           <Field label="Recruiter">
             <input
               className="input"
               value={form.recruiter_name}
               onChange={(e) => set('recruiter_name', e.target.value)}
+            />
+          </Field>
+          <Field label="Recruiter LinkedIn (optional)">
+            <input
+              className="input"
+              placeholder="https://linkedin.com/in/…"
+              value={form.recruiter_linkedin}
+              onChange={(e) => set('recruiter_linkedin', e.target.value)}
             />
           </Field>
           <Field label="Last contact date">
@@ -326,7 +347,21 @@ function DocSync({
         <div className="space-y-1">
           <span className="block text-sm font-medium">Resume</span>
           <p className="text-xs text-gray-500">
-            {resumeDocId ? `Connected (doc ${resumeDocId})` : 'Not connected'}
+            {resumeDocId ? (
+              <>
+                Connected —{' '}
+                <a
+                  href={googleDocUrl(resumeDocId)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:underline"
+                >
+                  open doc
+                </a>
+              </>
+            ) : (
+              'Not connected'
+            )}
           </p>
           <div className="flex gap-2">
             <input
@@ -347,7 +382,21 @@ function DocSync({
         <div className="space-y-1">
           <span className="block text-sm font-medium">Cover letter</span>
           <p className="text-xs text-gray-500">
-            {coverDocId ? `Connected (doc ${coverDocId})` : 'Not connected'}
+            {coverDocId ? (
+              <>
+                Connected —{' '}
+                <a
+                  href={googleDocUrl(coverDocId)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:underline"
+                >
+                  open doc
+                </a>
+              </>
+            ) : (
+              'Not connected'
+            )}
           </p>
           <div className="flex gap-2">
             <input

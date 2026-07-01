@@ -18,7 +18,9 @@ const baseApp = {
   total_phases: 3,
   job_description: null,
   hiring_manager_name: null,
+  hiring_manager_linkedin: null,
   recruiter_name: null,
+  recruiter_linkedin: null,
   last_contact_date: null,
   last_contact_name: null,
   resume_text: null,
@@ -214,5 +216,37 @@ describe('ApplicationDetail — Google Docs sync', () => {
       expect(sync).toBeTruthy()
     })
     expect(await screen.findByDisplayValue('Synced resume text')).toBeInTheDocument()
+  })
+
+  it('shows an "open doc" link to the connected Google Doc', async () => {
+    const app = { ...baseApp, rounds: [], resume_doc_id: 'abc123' }
+    vi.stubGlobal('fetch', routedFetch(() => app, []))
+
+    renderPage()
+    const link = await screen.findByRole('link', { name: /open doc/i })
+    expect(link).toHaveAttribute('href', 'https://docs.google.com/document/d/abc123/edit')
+  })
+})
+
+describe('ApplicationDetail — LinkedIn fields', () => {
+  it('saves hiring manager and recruiter LinkedIn URLs', async () => {
+    const calls: { method: string; url: string; body?: unknown }[] = []
+    vi.stubGlobal('fetch', routedFetch(() => ({ ...baseApp, rounds: [] }), calls))
+
+    renderPage()
+    await screen.findByText('No rounds yet.')
+
+    fireEvent.change(screen.getByLabelText('Hiring manager LinkedIn (optional)'), {
+      target: { value: 'https://linkedin.com/in/sam-taylor' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /^save$/i }))
+
+    await waitFor(() => {
+      const patch = calls.find((c) => c.method === 'PATCH' && /\/applications\/1$/.test(c.url))
+      expect(patch).toBeTruthy()
+      expect((patch?.body as { hiring_manager_linkedin: string }).hiring_manager_linkedin).toBe(
+        'https://linkedin.com/in/sam-taylor',
+      )
+    })
   })
 })

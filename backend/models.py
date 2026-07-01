@@ -27,7 +27,9 @@ class ApplicationCreate(BaseModel):
     final_result: Optional[str] = None
     job_description: Optional[str] = None
     hiring_manager_name: Optional[str] = None
+    hiring_manager_linkedin: Optional[str] = None
     recruiter_name: Optional[str] = None
+    recruiter_linkedin: Optional[str] = None
     last_contact_date: Optional[str] = None
     last_contact_name: Optional[str] = None
 
@@ -49,7 +51,9 @@ class ApplicationUpdate(BaseModel):
     final_result: Optional[str] = None
     job_description: Optional[str] = None
     hiring_manager_name: Optional[str] = None
+    hiring_manager_linkedin: Optional[str] = None
     recruiter_name: Optional[str] = None
+    recruiter_linkedin: Optional[str] = None
     last_contact_date: Optional[str] = None
     last_contact_name: Optional[str] = None
 
