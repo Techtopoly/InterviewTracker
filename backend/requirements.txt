@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+anthropic
+google-auth
+google-auth-oauthlib
+google-api-python-client
+apscheduler
+httpx
+pytest
+tzdata
