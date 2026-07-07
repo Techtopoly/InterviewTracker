@@ -128,6 +128,24 @@ export interface Settings {
   work_end_hour: number
 }
 
+export interface DailyCount {
+  date: string
+  count: number
+}
+
+export interface ApplicationStats {
+  start_date: string
+  end_date: string
+  days: number
+  daily_counts: DailyCount[]
+  total_count: number
+  avg_per_day: number
+  ats_count: number
+  ats_min: number | null
+  ats_max: number | null
+  ats_avg: number | null
+}
+
 export interface BlackoutDate {
   id: number
   date: string

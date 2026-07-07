@@ -106,6 +106,7 @@ export default function Dashboard() {
               <tr>
                 <th className="px-4 py-2">Company</th>
                 <th className="px-4 py-2">Position</th>
+                <th className="px-4 py-2">Applied On</th>
                 <th className="px-4 py-2">Resume</th>
                 <th className="px-4 py-2">Cover Letter</th>
                 <th className="px-4 py-2">Job Post</th>
@@ -131,6 +132,7 @@ export default function Dashboard() {
                     </Link>
                   </td>
                   <td className="px-4 py-2">{a.position_title}</td>
+                  <td className="px-4 py-2">{a.date_submitted ?? '—'}</td>
                   <td className="px-4 py-2">
                     <LinkBadge href={a.resume_doc_id ? googleDocUrl(a.resume_doc_id) : null} />
                   </td>

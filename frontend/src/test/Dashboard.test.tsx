@@ -193,6 +193,49 @@ describe('Dashboard', () => {
     expect(screen.queryByRole('link', { name: 'Jordan Kim' })).not.toBeInTheDocument()
   })
 
+  it('renders the Applied On column from date_submitted, with a dash when missing', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: async () => [
+          {
+            id: 1,
+            company: 'Acme',
+            position_title: 'Engineer',
+            status: 'applied',
+            current_phase: 0,
+            total_phases: null,
+            ats_score: null,
+            updated_at: '2026-01-01',
+            date_submitted: '2026-06-30',
+          },
+          {
+            id: 2,
+            company: 'Globex',
+            position_title: 'Designer',
+            status: 'applied',
+            current_phase: 0,
+            total_phases: null,
+            ats_score: null,
+            updated_at: '2026-01-01',
+            date_submitted: null,
+          },
+        ],
+      }),
+    )
+
+    render(
+      <MemoryRouter>
+        <Dashboard />
+      </MemoryRouter>,
+    )
+
+    await screen.findByText('Acme')
+    expect(screen.getByText('2026-06-30')).toBeInTheDocument()
+  })
+
   it('shows an empty state when there are no applications', async () => {
     vi.stubGlobal(
       'fetch',

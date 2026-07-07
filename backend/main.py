@@ -17,7 +17,7 @@ from config import load_environment
 load_environment()
 
 from db import init_db  # noqa: E402
-from routes import ai, applications, bulk, calendar, queue, rounds, settings, stories  # noqa: E402
+from routes import ai, applications, bulk, calendar, queue, rounds, settings, stats, stories  # noqa: E402
 from scheduler import start_scheduler, stop_scheduler  # noqa: E402
 
 FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
@@ -51,6 +51,7 @@ app.include_router(calendar.router)
 app.include_router(settings.router)
 app.include_router(queue.router)
 app.include_router(bulk.router)
+app.include_router(stats.router)
 
 
 @app.get("/api/health")
