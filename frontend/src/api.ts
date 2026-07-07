@@ -1,6 +1,7 @@
 import type {
   Application,
   ApplicationDetail,
+  ApplicationStats,
   BlackoutDate,
   CalendarStatus,
   MatchResult,
@@ -44,6 +45,8 @@ export const api = {
     req<ApplicationDetail>(`/applications/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
   deleteApplication: (id: number) =>
     req<void>(`/applications/${id}`, { method: 'DELETE' }),
+  getApplicationStats: (days: number) =>
+    req<ApplicationStats>(`/stats/applications?days=${encodeURIComponent(days)}`),
 
   // Rounds
   addRound: (appId: number, body: Partial<Round>) =>
